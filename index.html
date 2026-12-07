@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curativo Certo — Guia de bolso para o plantão</title>
+<meta name="description" content="Escolha o curativo certo em menos de 1 minuto, direto no celular. Guia de 69 páginas alinhado à Resolução Cofen 787/2025. R$ 19,90.">
+<meta property="og:title" content="Curativo Certo — Guia de bolso para o plantão">
+<meta property="og:description" content="A resposta no seu bolso em menos de 1 minuto. R$ 19,90.">
+<meta property="og:image" content="img/smartphone-guia.webp">
+<meta name="theme-color" content="#0f5a54">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/smartphone-guia.webp">
+<style>
+/* VOICE: clínico, seguro, acolhedor com quem está nos primeiros plantões
+   IDEA: o próprio guia de bolso — branco limpo, verde-petróleo e laranja das capas do produto
+   PICTURE: o celular com o guia, flutuando e reagindo à rolagem
+   COLOUR and TYPE: branco dominante, petróleo #0f5a54 em seções de destaque, laranja #f26b3a na ação; Plus Jakarta Sans
+   LAYOUT: mobile primeiro, blocos curtos, efeitos ao rolar, CTA em cada dobra e barra fixa no celular */
+:root{--pet:#0f5a54;--petD:#0b423e;--petL:#e8f6f3;--mint:#f2faf8;--ink:#13302d;--mute:#5d716e;--line:#dcebe7;--or:#f26b3a;--orD:#dc5524;--ok:#12a06a;--no:#e0485c;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,5vw,44px);font-weight:800}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.band{padding:clamp(60px,9vw,110px) 0}
+.c{text-align:center}.c h2,.c p{margin-inline:auto}
+.lead{color:var(--mute);font-size:18px;max-width:620px;margin-top:14px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--or);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:19px 34px;border-radius:16px;box-shadow:0 14px 30px -10px rgba(242,107,58,.7),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .2s,background .2s,box-shadow .2s;min-height:60px;text-align:center}
+.btn:hover{background:var(--orD);transform:translateY(-3px);box-shadow:0 20px 36px -12px rgba(242,107,58,.8),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+.btn svg{width:22px;height:22px;flex:none;transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
+.safe{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;margin-top:16px;color:var(--mute);font-size:13.5px;font-weight:600}
+.safe span{display:inline-flex;align-items:center;gap:6px}
+.safe svg{width:16px;height:16px;color:var(--ok);flex:none}
+/* efeitos de rolagem */
+[data-r]{opacity:0;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+[data-r=up]{transform:translateY(40px)}[data-r=left]{transform:translateX(-60px)}[data-r=right]{transform:translateX(60px)}[data-r=zoom]{transform:scale(.88)}[data-r=pop]{transform:scale(.6) rotate(-8deg)}
+[data-r].in{opacity:1;transform:none}
+.prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--pet),var(--or));z-index:60}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<!-- FAIXA DE ESCASSEZ -->
+<style>
+.top{background:var(--petD);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:10px 16px}
+.top b{color:var(--gold)}
+.top{display:flex;gap:6px 14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cd{display:inline-flex;gap:4px;align-items:center;font-weight:800;font-variant-numeric:tabular-nums}
+.cd span{background:#fff;color:var(--petD);border-radius:6px;padding:2px 6px;min-width:28px;text-align:center}
+.top .dot{margin-right:0}
+@media(max-width:600px){.top .dot{display:none}.top{font-size:13.5px}}
+.hero .sub b{color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px;animation:pulse 1.4s infinite;vertical-align:1px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,107,58,.9)}100%{box-shadow:0 0 0 10px rgba(242,107,58,0)}}
+</style>
+<div class="top" id="topbar"><span class="dot"></span><span class="tt">Preço de lançamento <b>acaba amanhã</b>. Depois disso, o valor sobe.</span></div>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(36px,6vw,80px) 0 clamp(50px,7vw,90px);background:#fff}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.b1{width:520px;height:520px;background:#cdeee6;right:-120px;top:-140px}
+.b2{width:360px;height:360px;background:#ffe3d6;left:-160px;bottom:-120px}
+.hg{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--petL);color:var(--pet);padding:8px 14px;border-radius:99px;font-size:13.5px;font-weight:700}
+.tag svg{width:16px;height:16px}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:800;margin:18px 0}
+.hero h1 em{font-style:normal;color:var(--pet);background:linear-gradient(transparent 62%,#ffd9c9 62%);padding:0 4px}
+.hero .sub{font-size:19px;color:var(--mute);max-width:540px}
+.hero .btn{margin-top:28px}
+.hero .safe{justify-content:flex-start}
+.ph{position:relative}
+.ph .frame{border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(15,90,84,.55);will-change:transform}
+.ph img{width:100%;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.chip{position:absolute;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 18px 40px -16px rgba(19,48,45,.45);white-space:nowrap}
+.chip svg{width:18px;height:18px;color:var(--pet);flex:none}
+.c1{left:-22px;top:12%;animation:float 5s ease-in-out infinite .6s}
+.c2{right:-14px;top:46%;animation:float 5.6s ease-in-out infinite 1.2s}
+.c3{left:8%;bottom:-18px;animation:float 6.2s ease-in-out infinite .3s}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 12px;text-align:center;box-shadow:0 10px 30px -22px rgba(19,48,45,.5)}
+.st b{display:block;font-size:32px;line-height:1;color:var(--pet);font-weight:800}
+.st span{font-size:13.5px;color:var(--mute);font-weight:600}
+@media(max-width:860px){.hg{grid-template-columns:1fr;gap:30px}.ph{max-width:360px;margin:6px auto 0;width:100%}.stats{grid-template-columns:repeat(2,1fr)}.hero .btn{width:100%}.hero .safe{justify-content:center}.c1{left:-6px}.c2{right:-6px}.chip{font-size:12.5px;padding:8px 11px}.hero h1{margin:14px 0}}
+</style>
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="hg">
+      <div>
+        <span class="tag" data-r="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Alinhado à Resolução Cofen 787/2025</span>
+        <h1 data-r="up" style="--d:.1s">Nunca mais <em>trave na frente</em> de uma ferida.</h1>
+        <p class="sub" data-r="up" style="--d:.2s">O guia de bolso que te diz, <b>em menos de 1 minuto</b>, qual curativo usar, como fazer e se é função sua. Direto no celular, até sem internet.</p>
+        <div data-r="up" style="--d:.3s">
+          <a class="btn" href="https://pay.cakto.com.br/fnajvxy_1419524"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Quero o guia por R$ 19,90</a>
+          <div class="safe">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Acesso imediato</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Revisado por enfermeiro</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Garantia de 7 dias</span>
+          </div>
+        </div>
+      </div>
+      <div class="ph" data-r="zoom" style="--d:.15s">
+        <div class="frame" id="heroImg"><img src="img/smartphone-guia.webp" alt="Celular com o guia Curativo Certo aberto, ao lado de gaze, esparadrapo, tesoura e estetoscópio" width="900" height="1124" fetchpriority="high"></div>
+        <div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Resposta em menos de 1 min</div>
+        <div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>Funciona offline</div>
+        <div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Feito para o celular</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="st" data-r="up"><b data-count="69">0</b><span>páginas diretas</span></div>
+      <div class="st" data-r="up" style="--d:.08s"><b data-count="15">0</b><span>fichas de A a Z</span></div>
+      <div class="st" data-r="up" style="--d:.16s"><b data-count="7">0</b><span>partes + apêndices</span></div>
+      <div class="st" data-r="up" style="--d:.24s"><b data-count="2">0</b><span>bônus grátis</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- DOR -->
+<style>
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pic{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(19,48,45,.6)}
+.pic img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transform:scale(1.12);will-change:transform}
+.pic .q{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.pic .q svg{width:22px;height:22px;color:var(--or);flex:none}
+.pains{display:grid;gap:12px;margin-top:26px}
+.pain{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:600;box-shadow:0 10px 24px -20px rgba(19,48,45,.6)}
+.pain i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fdecee;color:var(--no);flex:none}
+.pain i svg{width:18px;height:18px}
+.turn{margin-top:24px;background:var(--petL);border-left:4px solid var(--pet);border-radius:0 14px 14px 0;padding:16px 18px;font-size:17px;font-weight:700;color:var(--pet)}
+@media(max-width:860px){.dg{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="band">
+  <div class="wrap dg">
+    <div class="pic" data-r="left">
+      <img id="parPic" src="img/enfermeira-compara-curativos.webp" alt="Técnica de enfermagem em dúvida segurando dois curativos ao lado do leito" loading="lazy" width="800" height="450">
+      <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>“Qual dos dois eu uso aqui?”</div>
+    </div>
+    <div>
+      <h2 data-r="up">Você estudou. Mas na hora, trava.</h2>
+      <p class="lead" data-r="up" style="--d:.1s">O paciente olhando, o colega ocupado e a dúvida martelando na cabeça.</p>
+      <div class="pains">
+        <div class="pain" data-r="right" style="--d:.1s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></i>Esquece o nome das coberturas na hora H</div>
+        <div class="pain" data-r="right" style="--d:.2s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></i>Não entende direito a prescrição</div>
+        <div class="pain" data-r="right" style="--d:.3s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></i>Tem vergonha de perguntar de novo</div>
+        <div class="pain" data-r="right" style="--d:.4s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></i>Não sabe se aquilo é função sua</div>
+      </div>
+      <p class="turn" data-r="up" style="--d:.2s">Isso não é falta de capacidade. É falta de um guia rápido no bolso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PASSOS -->
+<style>
+.steps{background:var(--mint)}
+.sg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.line{position:absolute;left:16%;right:16%;top:78px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.line i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pet),var(--or));transform:scaleX(0);transform-origin:0 50%}
+.sp{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px 28px;text-align:center;transition:transform .3s,box-shadow .3s}
+.sp:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(15,90,84,.5)}
+.ic{width:104px;height:104px;margin:0 auto 18px;border-radius:50%;background:var(--petL);display:grid;place-items:center;position:relative}
+.ic img{width:66px;height:66px;object-fit:contain}
+.ic b{position:absolute;top:-4px;right:-4px;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 4px #fff}
+.sp h3{font-size:21px;margin-bottom:8px}
+.sp p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.sg{grid-template-columns:1fr;gap:18px}.line{display:none}.sp{display:grid;grid-template-columns:auto 1fr;gap:0 18px;text-align:left;align-items:center;padding:20px}.ic{grid-row:span 2;width:84px;height:84px;margin:0}.ic img{width:52px;height:52px}}
+</style>
+<section class="band steps">
+  <div class="wrap">
+    <div class="c"><h2 data-r="up">Do “e agora?” ao curativo certo em 3 passos</h2></div>
+    <div class="sg" id="steps">
+      <div class="line"><i id="lineFill"></i></div>
+      <div class="sp" data-r="up"><div class="ic"><img src="img/passo-olhe-ferida.webp" alt="" loading="lazy"><b>1</b></div><h3>Olhe a ferida</h3><p>O checklist dos 7 olhares mostra exatamente o que avaliar.</p></div>
+      <div class="sp" data-r="up" style="--d:.15s"><div class="ic"><img src="img/passo-ache-guia.webp" alt="" loading="lazy"><b>2</b></div><h3>Ache no guia</h3><p>A tabela mestra aponta a cobertura indicada para o caso.</p></div>
+      <div class="sp" data-r="up" style="--d:.3s"><div class="ic"><img src="img/passo-trabalhe-seguro.webp" alt="" loading="lazy"><b>3</b></div><h3>Trabalhe seguro</h3><p>A ficha ensina o uso e o selo diz quem pode fazer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DENTRO DO GUIA -->
+<style>
+.ig{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.parts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:4px}
+.parts li{display:flex;gap:12px;align-items:center;font-weight:600;padding:11px 0;border-bottom:1px solid var(--line)}
+.parts li i{width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:var(--d,0s)}
+.parts li.in i{transform:scale(1)}
+.parts li i svg{width:14px;height:14px}
+.mq{overflow:hidden;margin-top:64px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:flex;gap:12px;width:max-content;animation:mq 30s linear infinite}
+.mq span{background:var(--petL);color:var(--pet);font-weight:700;padding:11px 20px;border-radius:99px;white-space:nowrap;font-size:15px}
+.mq span:nth-child(3n){background:#ffefe8;color:var(--orD)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:860px){.ig{grid-template-columns:1fr;gap:26px}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="ig">
+      <img data-r="zoom" src="img/guia-telas.webp" alt="Três telas do guia: índice clicável, tabela mestra e fluxograma de decisão" loading="lazy" width="800" height="450">
+      <div>
+        <h2 data-r="up">Tudo o que você precisa. Nada que atrapalhe.</h2>
+        <p class="lead" data-r="up" style="--d:.1s">Índice clicável, tabela mestra e fluxogramas, feitos para ler de pé, no meio do plantão.</p>
+        <ul class="parts">
+          <li data-r="up"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>Quem faz o quê em feridas (Cofen 787/2025)</li>
+          <li data-r="up" style="--d:.06s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>Avaliação da ferida em 5 minutos</li>
+          <li data-r="up" style="--d:.12s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>Técnica do curativo passo a passo</li>
+          <li data-r="up" style="--d:.18s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>15 fichas de coberturas e pomadas, de A a Z</li>
+          <li data-r="up" style="--d:.24s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>Fluxogramas por tipo de ferida</li>
+          <li data-r="up" style="--d:.3s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>Registro e passagem de plantão</li>
+          <li data-r="up" style="--d:.36s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg></i>Escalas de Braden e PUSH e glossário</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="mq" aria-hidden="true"><div>
+    <span>Hidrogel</span><span>Alginato de cálcio</span><span>AGE</span><span>Hidrocoloide</span><span>Colagenase</span><span>Espuma</span><span>Sulfadiazina</span><span>Filme transparente</span><span>Escala de Braden</span><span>Escala PUSH</span>
+    <span>Hidrogel</span><span>Alginato de cálcio</span><span>AGE</span><span>Hidrocoloide</span><span>Colagenase</span><span>Espuma</span><span>Sulfadiazina</span><span>Filme transparente</span><span>Escala de Braden</span><span>Escala PUSH</span>
+  </div></div>
+</section>
+
+<!-- COMPARATIVO -->
+<style>
+.cmp{background:linear-gradient(160deg,var(--pet),var(--petD));color:#fff;position:relative;overflow:hidden}
+.cmp::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);right:-200px;top:-200px}
+.cmp .lead{color:#cfe7e2}
+.tw{position:relative;overflow-x:auto;margin-top:40px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
+th,td{padding:16px 14px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+thead th{font-size:14px;color:#cfe7e2;font-weight:700}
+.me{background:rgba(255,255,255,.12)}
+thead .me{color:#fff;font-size:15px}
+.y,.n{font-weight:800;font-size:19px}.y{color:#8ff0c6}.n{color:#ffb0ba}
+tbody tr{opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .5s;transition-delay:var(--d,0s)}
+.tw.in tbody tr{opacity:1;transform:none}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{min-width:0;font-size:13.5px}th,td{padding:13px 8px}th:nth-child(n+4),td:nth-child(n+4){display:none}.tw{overflow:hidden}}
+.me b{color:var(--gold);white-space:nowrap}
+</style>
+<section class="band cmp">
+  <div class="wrap">
+    <div class="c"><h2 data-r="up">Por que não uma apostila ou um curso?</h2><p class="lead" data-r="up" style="--d:.1s">No plantão não dá tempo de procurar. Você precisa da resposta.</p></div>
+    <div class="tw" data-r="up" id="tw">
+      <table>
+        <thead><tr><th></th><th class="me">Curativo Certo</th><th>Apostilas</th><th>Cursos</th><th>Material grátis</th></tr></thead>
+        <tbody>
+          <tr style="--d:.1s"><td>Resposta rápida no plantão</td><td class="me y">✓</td><td class="n">✕</td><td class="n">✕</td><td class="n">✕</td></tr>
+          <tr style="--d:.2s"><td>Feito para o celular</td><td class="me y">✓</td><td class="n">✕</td><td class="n">✕</td><td class="n">✕</td></tr>
+          <tr style="--d:.3s"><td>Selo de quem pode fazer (787/2025)</td><td class="me y">✓</td><td class="n">✕</td><td class="n">✕</td><td class="n">✕</td></tr>
+          <tr style="--d:.4s"><td>Funciona sem internet</td><td class="me y">✓</td><td class="y">✓</td><td class="n">✕</td><td class="n">✕</td></tr>
+          <tr style="--d:.5s"><td>Investimento</td><td class="me"><b>R$ 19,90</b></td><td>Mais caro</td><td>Bem mais caro</td><td>Seu tempo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<style>
+.of{background:linear-gradient(180deg,#fff,var(--mint))}
+.box{max-width:780px;margin:44px auto 0;background:#fff;border:2px solid var(--pet);border-radius:30px;padding:clamp(22px,4vw,40px);box-shadow:0 50px 90px -50px rgba(15,90,84,.65);position:relative}
+.ribbon{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--or);color:#fff;font-weight:800;font-size:13.5px;padding:8px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(242,107,58,.8)}
+.hero2{border-radius:20px;overflow:hidden;margin:8px 0 22px}
+.bon{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.bc{background:var(--mint);border:1px solid var(--line);border-radius:18px;padding:12px;font-size:14.5px;font-weight:700;transition:transform .3s}
+.bc:hover{transform:translateY(-5px) rotate(-.6deg)}
+.bc img{border-radius:12px;margin-bottom:10px;width:100%;aspect-ratio:1;object-fit:cover}
+.bc small{display:inline-block;margin-top:6px;background:var(--ok);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px}
+.items{list-style:none;padding:0;margin:0 0 24px}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-weight:600}
+.items li span:last-child{color:var(--mute);white-space:nowrap}
+.items li em{font-style:normal;color:var(--ok);font-weight:800}
+.price{text-align:center}
+.from{color:var(--mute);font-size:16px}
+.now{font-size:clamp(56px,11vw,80px);font-weight:800;color:var(--pet);line-height:1;margin:8px 0;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.now small{font-size:26px;vertical-align:top;margin-right:4px;position:relative;top:10px}
+.note{color:var(--mute);font-size:14.5px;margin-bottom:22px}
+.box .btn{width:100%;font-size:19px}
+.urg{display:flex;gap:10px;align-items:center;justify-content:center;background:#fff3ee;border:1px solid #ffd6c6;color:var(--orD);border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600;margin:-6px 0 18px;text-align:left}
+.urg svg{width:22px;height:22px;flex:none}
+.urg b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.extra{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.extra p{font-size:14px;color:var(--mute);font-weight:600;text-align:center;margin-bottom:12px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex>div{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:700;background:var(--mint);border-radius:14px;padding:8px}
+.ex img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.ex span{display:block;color:var(--orD);font-size:12.5px;white-space:nowrap}
+@media(max-width:560px){.ex{grid-template-columns:1fr}}
+</style>
+<section class="band of" id="oferta">
+  <div class="wrap">
+    <div class="c"><h2 data-r="up">Leve hoje o pacote completo</h2><p class="lead" data-r="up" style="--d:.1s">O guia e mais 2 bônus de bolso, por menos que um lanche no intervalo.</p></div>
+    <div class="box" data-r="zoom">
+      <span class="ribbon">Preço de lançamento acaba amanhã</span>
+      <div class="hero2"><img src="img/oferta-pacote-completo.webp" alt="Pacote com o guia Curativo Certo, o mapa de coberturas e o checklist de avaliação" loading="lazy" width="800" height="450"></div>
+      <div class="bon">
+        <div class="bc"><img src="img/bonus-mapa-coberturas.webp" alt="Bônus 1: mapa de coberturas" loading="lazy">Mapa de coberturas em 1 página<br><small>BÔNUS GRÁTIS</small></div>
+        <div class="bc"><img src="img/bonus-checklist-ferida.webp" alt="Bônus 2: checklist de avaliação da ferida" loading="lazy">Checklist de avaliação da ferida<br><small>BÔNUS GRÁTIS</small></div>
+      </div>
+      <ul class="items">
+        <li><span>Guia Curativo Certo (69 páginas)</span><span>R$ 47</span></li>
+        <li><span>Bônus 1: Mapa de coberturas</span><span><s>R$ 17</s> <em>grátis</em></span></li>
+        <li><span>Bônus 2: Checklist de avaliação</span><span><s>R$ 17</s> <em>grátis</em></span></li>
+      </ul>
+      <div class="price">
+        <div class="from">De <s>R$ 81</s> por apenas</div>
+        <div class="now"><small>R$</small><span id="price">81,00</span></div>
+        <div class="note">Pagamento único no Pix ou no cartão. Sem mensalidade.</div>
+        <div class="urg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>Este preço <b>acaba amanhã</b>. Depois disso, o valor sobe.</span></div>
+        <a class="btn" href="https://pay.cakto.com.br/fnajvxy_1419524"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Garantir meu guia agora</a>
+        <div class="safe">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Compra segura pela Cakto</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Acesso no e-mail na hora</span>
+        </div>
+      </div>
+      <div class="extra">
+        <p>Na finalização da compra você ainda pode adicionar:</p>
+        <div class="ex">
+          <div><img src="img/modelos-evolucao-feridas.webp" alt="" loading="lazy"><div>30 modelos de evolução de feridas<span>+ R$ 14,90</span></div></div>
+          <div><img src="img/curativo-home-care.webp" alt="" loading="lazy"><div>Curativo em home care<span>+ R$ 19,90</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<style>
+.gt{display:flex;gap:30px;align-items:center;max-width:840px;margin:0 auto;background:var(--petL);border-radius:28px;padding:clamp(24px,4vw,42px)}
+.seal{width:128px;height:128px;flex:none;border-radius:50%;background:var(--pet);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.05;box-shadow:0 0 0 8px rgba(15,90,84,.15),0 0 0 16px rgba(15,90,84,.07)}
+.seal b{font-size:44px;display:block}
+.seal span{font-size:11.5px;letter-spacing:.02em}
+.gt h3{font-size:25px;margin-bottom:8px}
+.gt p{color:var(--mute)}
+@media(max-width:600px){.gt{flex-direction:column;text-align:center}}
+</style>
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="gt" data-r="up">
+      <div class="seal" data-r="pop" style="--d:.2s"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
+      <div><h3>O risco é todo meu</h3><p>Abra, use no plantão e veja na prática. Se não for para você, peça o reembolso em até 7 dias pela Cakto e receba 100% de volta, sem perguntas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<style>
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.fc{border-radius:24px;padding:26px;border:1px solid var(--line)}
+.fc h3{font-size:19px;margin-bottom:14px}
+.fc ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--mute);font-weight:500}
+.fc li{padding-left:26px;position:relative}
+.fc li::before{position:absolute;left:0;font-weight:800}
+.yes{background:#effaf5;border-color:#c8ecdb}.yes li::before{content:"✓";color:var(--ok)}
+.no{background:#fdf3f4;border-color:#f6d5da}.no li::before{content:"✕";color:var(--no)}
+@media(max-width:760px){.fit{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <div class="c"><h2 data-r="up">É para você?</h2></div>
+    <div class="fit">
+      <div class="fc yes" data-r="left"><h3>É para você se</h3><ul><li>É técnico(a) ou enfermeiro(a) em início de carreira</li><li>Quer segurança na hora de escolher a cobertura</li><li>Quer saber o que é e o que não é função sua</li><li>Precisa de consulta rápida, no celular</li></ul></div>
+      <div class="fc no" data-r="right"><h3>Não é para você se</h3><ul><li>Procura um curso longo e teórico</li><li>Quer algo que substitua a avaliação e a prescrição do enfermeiro</li><li>Já domina feridas e coberturas de cor</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{background:var(--mint)}
+.fq{max-width:780px;margin:38px auto 0;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 20px;transition:box-shadow .3s}
+details[open]{box-shadow:0 20px 40px -30px rgba(15,90,84,.6)}
+summary{cursor:pointer;list-style:none;font-weight:700;padding:19px 34px 19px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;margin-top:-17px;width:30px;height:30px;border-radius:50%;background:var(--petL);color:var(--pet);display:grid;place-items:center;font-size:20px;transition:transform .3s,background .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--or);color:#fff}
+details p{color:var(--mute);padding-bottom:18px}
+</style>
+<section class="band faq">
+  <div class="wrap">
+    <div class="c"><h2 data-r="up">Perguntas frequentes</h2></div>
+    <div class="fq">
+      <details data-r="up"><summary>Como recebo o guia?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. No Pix, costuma ser em minutos.</p></details>
+      <details data-r="up"><summary>Funciona no meu celular?</summary><p>Sim. É um PDF feito para celular, com índice clicável. Abre em Android, iPhone, tablet e computador, e funciona sem internet depois de baixado.</p></details>
+      <details data-r="up"><summary>Serve para técnico de enfermagem?</summary><p>Sim. Em cada procedimento o guia mostra o que cabe ao enfermeiro, ao técnico e ao auxiliar, conforme a Resolução Cofen 787/2025.</p></details>
+      <details data-r="up"><summary>Substitui a prescrição do enfermeiro?</summary><p>Não. O guia é um apoio de consulta rápida. A avaliação e a prescrição continuam sendo do enfermeiro responsável.</p></details>
+      <details data-r="up"><summary>Tem imagens fortes de feridas?</summary><p>Não. O guia usa tabelas, fichas e fluxogramas, sem fotos chocantes.</p></details>
+      <details data-r="up"><summary>É assinatura?</summary><p>Não. Você paga uma vez só e o guia é seu.</p></details>
+      <details data-r="up"><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso pela Cakto e recebe todo o valor de volta.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<style>
+.fin{background:linear-gradient(160deg,var(--pet),var(--petD));color:#fff;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.fin p{color:#cfe7e2;margin:16px 0 28px;font-size:18px;max-width:520px}
+.fin .safe{color:#cfe7e2;justify-content:flex-start}
+.fin .safe svg{color:#8ff0c6}
+.fin .ph2 img{border-radius:24px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
+footer{background:#fff;color:var(--mute);font-size:13px;text-align:center;padding:28px 20px 110px;border-top:1px solid var(--line)}
+footer p{max-width:720px;margin:0 auto 6px}
+@media(max-width:860px){.fg{grid-template-columns:1fr;text-align:center}.fin p{margin-inline:auto}.fin .safe{justify-content:center}.fin .btn{width:100%}.ph2{max-width:340px;margin:0 auto}}
+</style>
+<section class="band fin">
+  <div class="wrap fg">
+    <div data-r="up">
+      <h2>No próximo plantão, você vai saber o que fazer.</h2>
+      <p>Por R$ 19,90, uma vez só, a resposta fica no seu bolso sempre que bater a dúvida. Esse valor acaba amanhã.</p>
+      <a class="btn" href="https://pay.cakto.com.br/fnajvxy_1419524"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Quero o Curativo Certo</a>
+      <div class="safe"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Garantia de 7 dias</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>Acesso imediato</span></div>
+    </div>
+    <div class="ph2" data-r="zoom"><img src="img/smartphone-guia.webp" alt="Guia Curativo Certo no celular" loading="lazy" width="900" height="1124"></div>
+  </div>
+</section>
+<footer>
+  <p>Curativo Certo é material de apoio e consulta. Não substitui a avaliação, a prescrição nem os protocolos da sua instituição.</p>
+  <p>© 2026 Curativo Certo. Todos os direitos reservados.</p>
+</footer>
+
+<!-- BARRA FIXA NO CELULAR -->
+<style>
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .35s;box-shadow:0 -10px 30px -20px rgba(19,48,45,.5)}
+.sticky.on{transform:none}
+.sticky .pr{line-height:1.15}
+.sticky .pr s{color:var(--mute);font-size:13px}
+.sticky .pr b{display:block;font-size:22px;color:var(--pet);white-space:nowrap}
+.sticky .btn{padding:14px 20px;font-size:16px;min-height:52px;flex:1;max-width:260px}
+@media(min-width:861px){.sticky{display:none}}
+</style>
+<div class="sticky" id="sticky"><div class="pr"><s>R$ 81</s><b>R$ 19,90</b></div><a class="btn" href="https://pay.cakto.com.br/fnajvxy_1419524">Quero o guia</a></div>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // aparecer ao rolar
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('[data-r],.parts li').forEach(el=>io.observe(el));
+  // contadores
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count;if(reduce){el.textContent=to;return}const t0=performance.now();const step=t=>{const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+  // preço caindo de 81 para 19,90
+  const pr=document.getElementById('price');
+  const pio=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;pio.disconnect();if(reduce){pr.textContent='19,90';return}const t0=performance.now();const step=t=>{const p=Math.min((t-t0)/1400,1);const v=81-(81-19.9)*(1-Math.pow(1-p,4));pr.textContent=v.toFixed(2).replace('.',',');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.7});
+  pio.observe(pr);
+  // rolagem: barra de progresso, parallax, linha dos passos, barra fixa
+  const prog=document.getElementById('prog'),hero=document.getElementById('heroImg'),pic=document.getElementById('parPic'),steps=document.getElementById('steps'),fill=document.getElementById('lineFill'),st=document.getElementById('sticky'),of=document.getElementById('oferta'),head=document.querySelector('.hero');
+  let ticking=false;
+  const onScroll=()=>{
+    const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+    if(!reduce){
+      hero.style.transform='translateY('+(y*0.12)+'px)';
+      const r=pic.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;pic.style.transform='scale(1.12) translateY('+(k*-30)+'px)';
+    }
+    const s=steps.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*0.8-s.top)/(s.height*0.9)));fill.style.transform='scaleX('+p+')';
+    const pastHero=head.getBoundingClientRect().bottom<0;const o=of.getBoundingClientRect();const atOffer=o.top<innerHeight*0.6&&o.bottom>innerHeight*0.3;
+    st.classList.toggle('on',pastHero&&!atOffer);
+    ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+  // comparativo: linhas entram em sequência
+  const tw=document.getElementById('tw');
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){tw.classList.add('in');o.disconnect()}},{threshold:.3}).observe(tw);
+  // repassa parâmetros de anúncio (utm, fbclid) para o checkout
+  const q=location.search;
+  if(q)document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)});
+}
+</script>
+</body>
+</html>
