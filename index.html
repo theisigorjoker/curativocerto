@@ -45,6 +45,15 @@ p{margin:0}
 .prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--pet),var(--or));z-index:60}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','3432921643558430');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Curativo Certo',content_type:'product',value:19.90,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3432921643558430&ev=PageView&noscript=1"/></noscript>
+<!-- Fim Meta Pixel -->
 </head>
 <body>
 <div class="prog" id="prog"></div>
@@ -475,6 +484,8 @@ footer p{max-width:720px;margin:0 auto 6px}
   // comparativo: linhas entram em sequência
   const tw=document.getElementById('tw');
   new IntersectionObserver(([e],o)=>{if(e.isIntersecting){tw.classList.add('in');o.disconnect()}},{threshold:.3}).observe(tw);
+  // Meta Pixel: clique em qualquer botão de compra = InitiateCheckout
+  document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(a=>a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Curativo Certo',value:19.90,currency:'BRL',num_items:1})}));
   // repassa parâmetros de anúncio (utm, fbclid) para o checkout
   const q=location.search;
   if(q)document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)});
